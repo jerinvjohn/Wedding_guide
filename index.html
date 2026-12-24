@@ -203,8 +203,9 @@ footer{margin-top:4rem;padding:2.5rem 1rem 3rem;text-align:center;background:var
 
 <script>
 /* ===== EDIT ME ===== */
-var WHATSAPP="+918903710312";      // TEMPORARY: replace 1111 with your number, with country code and no + (e.g. "919876543210")
-var DINNER_TIME="7:00 PM";   // e.g. "7:00 PM". Shown on the 10 January card.
+var PHONE="1111";         // number guests CALL. Country code, no + or spaces (e.g. "919876543210"). Leave "" to hide the Call button.
+var WHATSAPP="1111";      // number guests WhatsApp for "I'm on my way". Same format. Leave "" and the button copies the message instead.
+var DINNER_TIME="";   // e.g. "7:00 PM". Shown on the 10 January card.
 var HOTEL_MAP="https://maps.app.goo.gl/1aEqv7ZRGuxDJkGx9?g_st=ac";     // Google Maps link for Indraprasta, Thiruvalla
 var HOME_MAP="";      // Google Maps link or address for the dinner on the 10th
 /* =================== */
@@ -216,7 +217,7 @@ var hm=HOTEL_MAP||"https://www.google.com/maps/search/?api=1&query="+encodeURICo
 $("hotelRow").innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+hm+'">Open Hotel in Maps</a>';
 if(HOME_MAP)$("homeRow").innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+(/^http/.test(HOME_MAP)?HOME_MAP:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(HOME_MAP))+'">Open in Maps</a>';
 if(DINNER_TIME)$("dinnerTime").textContent=DINNER_TIME;else $("dinnerTime").textContent="Evening, time to be shared by the family";
-if(WHATSAPP){$("callBtn").hidden=false;$("callBtn").href="tel:+"+WHATSAPP}
+if(PHONE){$("callBtn").hidden=false;$("callBtn").href="tel:+"+PHONE}
 // ETA
 $("etaBtn").onclick=function(){var n=$("gn").value.trim()||"A guest",e=$("eta").value,t=e?new Date(e).toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"to be confirmed";
  var m="Hi! This is "+n+". I'm on my way to Indraprasta, Thiruvalla. My ETA is "+t+".";
